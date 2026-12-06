@@ -37,8 +37,8 @@ export function Footer() {
       preset={theme === 'dark' ? 'night' : 'paper'}
       palette={
         theme === 'light'
-          ? { background: '#07518A', ink: '#FFF0D5', warm: '#F5E500' }
-          : { background: '#042E52', ink: '#FFF0D5', warm: '#F5E500' }
+          ? { background: '#FFF0D5', ink: '#07518A', warm: '#F5E500' }
+          : { background: '#07518A', ink: '#FFF0D5', warm: '#F5E500' }
       }
       height="clamp(320px, 42vh, 460px)"
     />

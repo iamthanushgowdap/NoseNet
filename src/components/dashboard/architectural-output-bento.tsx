@@ -877,8 +877,8 @@ function VOCScrubberCard({ uid, gasHistory, isTesting, currentGasKohm }: VOCScru
           >
             <defs>
               <linearGradient id={fillId} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#F5E500" stopOpacity=".28" />
-                <stop offset="1" stopColor="#F5E500" stopOpacity="0" />
+                <stop offset="0" stopColor="var(--ib-ink)" stopOpacity=".22" />
+                <stop offset="1" stopColor="var(--ib-ink)" stopOpacity="0" />
               </linearGradient>
             </defs>
 
@@ -902,7 +902,7 @@ function VOCScrubberCard({ uid, gasHistory, isTesting, currentGasKohm }: VOCScru
             <path
               d={line}
               fill="none"
-              stroke={hasLivePoints ? '#F5E500' : 'rgba(255, 240, 213, 0.35)'}
+              stroke={hasLivePoints ? 'var(--ib-ink)' : 'var(--ib-faint)'}
               strokeWidth="2"
               strokeDasharray={hasLivePoints ? undefined : '4 4'}
               className="ib-line-draw"
@@ -915,7 +915,7 @@ function VOCScrubberCard({ uid, gasHistory, isTesting, currentGasKohm }: VOCScru
                 x2={activePt[0]}
                 y1={pad - 4}
                 y2={H - pad + 4}
-                stroke="#FFF0D5"
+                stroke="var(--ib-ink)"
                 strokeOpacity=".65"
                 strokeWidth="1.2"
                 strokeDasharray="2 2"
@@ -928,8 +928,8 @@ function VOCScrubberCard({ uid, gasHistory, isTesting, currentGasKohm }: VOCScru
                 cx={activePt[0]}
                 cy={activePt[1]}
                 r="4"
-                fill="#04335B"
-                stroke="#F5E500"
+                fill="#F5E500"
+                stroke="#07518A"
                 strokeWidth="2"
               />
             )}
@@ -947,7 +947,7 @@ function VOCScrubberCard({ uid, gasHistory, isTesting, currentGasKohm }: VOCScru
                   width="116"
                   height="19"
                   rx="4"
-                  fill="#04335B"
+                  fill="#07518A"
                   stroke="#F5E500"
                   strokeWidth="1"
                 />
@@ -971,7 +971,7 @@ function VOCScrubberCard({ uid, gasHistory, isTesting, currentGasKohm }: VOCScru
                 y={H / 2 - 12}
                 textAnchor="middle"
                 fontSize="10"
-                fill="rgba(255, 240, 213, 0.72)"
+                fill="var(--ib-muted)"
                 fontFamily="var(--ib-mono)"
               >
                 Waiting for live ESP32 BME688 readings...
@@ -1106,7 +1106,7 @@ function HardwareFlowCard({
                 y1="12"
                 x2="350"
                 y2="12"
-                stroke="#F5E500"
+                stroke="var(--ib-ink)"
                 strokeWidth="1.5"
                 strokeDasharray="4 4"
                 className="ib-dash"
@@ -1159,21 +1159,21 @@ function HardwareFlowCard({
 
 const IB_BENTO_CSS = `
 .ib-root {
-  --ib-page: #07518A;
-  --ib-hatch: rgba(255, 240, 213, 0.055);
-  --ib-paper: #04335B;
-  --ib-card: #054172;
-  --ib-raise: #085A99;
-  --ib-ink: #FFF0D5;
-  --ib-soft: #FBE6C2;
-  --ib-muted: rgba(255, 240, 213, 0.72);
-  --ib-faint: rgba(255, 240, 213, 0.52);
-  --ib-line: rgba(255, 240, 213, 0.20);
-  --ib-line-strong: rgba(245, 229, 0, 0.65);
-  --ib-bracket: rgba(245, 229, 0, 0.72);
+  --ib-page: #FFF0D5;
+  --ib-hatch: rgba(7, 81, 138, 0.055);
+  --ib-paper: #F4E1BE;
+  --ib-card: #FFF8EC;
+  --ib-raise: #FFFDF8;
+  --ib-ink: #07518A;
+  --ib-soft: #064270;
+  --ib-muted: rgba(7, 81, 138, 0.72);
+  --ib-faint: rgba(7, 81, 138, 0.45);
+  --ib-line: rgba(7, 81, 138, 0.22);
+  --ib-line-strong: rgba(7, 81, 138, 0.55);
+  --ib-bracket: #07518A;
   --ib-inv: #F5E500;
-  --ib-inv-ink: #042D52;
-  --ib-shadow: 0 2px 6px rgba(4, 29, 53, 0.45), 0 14px 34px -10px rgba(3, 25, 48, 0.7);
+  --ib-inv-ink: #07518A;
+  --ib-shadow: 0 2px 6px rgba(7, 81, 138, 0.08), 0 12px 28px -10px rgba(7, 81, 138, 0.16);
   --ib-sans: var(--font-sans), "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --ib-mono: var(--font-mono), "Geist Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 
@@ -1185,16 +1185,25 @@ const IB_BENTO_CSS = `
   color: var(--ib-ink);
   font-family: var(--ib-sans);
   border-radius: 1rem;
-  border: 1px solid var(--ib-line);
+  border: 1.5px solid var(--ib-line);
   padding: 1.5rem clamp(0.75rem, 2vw, 1.5rem);
   transition: background-color .4s ease, color .4s ease;
 }
 
 html.dark .ib-root {
-  --ib-page: #042E52;
-  --ib-paper: #03233F;
-  --ib-card: #053A66;
-  --ib-raise: #074C84;
+  --ib-page: #07518A;
+  --ib-hatch: rgba(255, 240, 213, 0.055);
+  --ib-paper: #04335B;
+  --ib-card: #054172;
+  --ib-raise: #085A99;
+  --ib-ink: #FFF0D5;
+  --ib-soft: #FBE6C2;
+  --ib-muted: rgba(255, 240, 213, 0.72);
+  --ib-faint: rgba(255, 240, 213, 0.48);
+  --ib-line: rgba(255, 240, 213, 0.20);
+  --ib-line-strong: rgba(245, 229, 0, 0.65);
+  --ib-bracket: rgba(245, 229, 0, 0.72);
+  --ib-shadow: 0 2px 6px rgba(4, 29, 53, 0.45), 0 14px 34px -10px rgba(3, 25, 48, 0.7);
 }
 
 .ib-root :where(*) {
@@ -1262,7 +1271,7 @@ html.dark .ib-root {
 .ib-c-br { bottom: -6px; right: -6px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
 
 .ib-frame-hover:hover > .ib-c {
-  border-color: #FFF0D5;
+  border-color: #F5E500;
 }
 .ib-frame-hover:hover > .ib-c-tl { transform: translate(-3px, -3px); }
 .ib-frame-hover:hover > .ib-c-tr { transform: translate(3px, -3px); }
@@ -1294,7 +1303,9 @@ html.dark .ib-root {
 
 .ib-pkt {
   fill: #F5E500;
-  filter: drop-shadow(0 0 5px rgba(245, 229, 0, 0.85));
+  stroke: #07518A;
+  stroke-width: 1;
+  filter: drop-shadow(0 0 4px rgba(7, 81, 138, 0.5));
 }
 
 .ib-chart {
