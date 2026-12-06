@@ -313,25 +313,45 @@ a.bg-white * {
 }
 
 /* Selected Target Cards & Active Highlighted Panels */
-.bg-white.text-black {
+html .bg-white.text-black,
+html.light .bg-white.text-black,
+html.dark .bg-white.text-black {
   background-color: #F5E500 !important;
   color: #07518A !important;
   border: 2px solid #07518A !important;
   box-shadow: 0 6px 20px rgba(7, 81, 138, 0.18) !important;
 }
-.bg-white.text-black * {
+html .bg-white.text-black *,
+html.light .bg-white.text-black *,
+html.dark .bg-white.text-black * {
   color: #07518A !important;
 }
-.bg-white.text-black .bg-black {
+html .bg-white.text-black .bg-black,
+html.light .bg-white.text-black .bg-black,
+html.light .bg-neutral-950 .bg-white.text-black .bg-black,
+html:not(.dark) .bg-white.text-black .bg-black,
+html:not(.dark) .bg-neutral-950 .bg-white.text-black .bg-black,
+html.dark .bg-white.text-black .bg-black,
+html.dark .bg-neutral-950 .bg-white.text-black .bg-black {
   background-color: #07518A !important;
   color: #FFF0D5 !important;
+  border: 1px solid #04335B !important;
 }
-.bg-white.text-black .bg-black * {
+html .bg-white.text-black .bg-black *,
+html.light .bg-neutral-950 .bg-white.text-black .bg-black *,
+html.dark .bg-neutral-950 .bg-white.text-black .bg-black * {
   color: #FFF0D5 !important;
 }
-.bg-white.text-black .text-neutral-800,
-.bg-white.text-black .text-neutral-400 {
+html .bg-white.text-black .text-neutral-800,
+html .bg-white.text-black .text-neutral-400 {
   color: #053A66 !important;
+}
+
+/* Unselected nested category pill contrast */
+html.light .bg-neutral-950 .bg-black .bg-neutral-900,
+html:not(.dark) .bg-neutral-950 .bg-black .bg-neutral-900 {
+  background-color: rgba(7, 81, 138, 0.12) !important;
+  color: #07518A !important;
 }
 
 /* Step Badges (1, 2, History Circle) & Logo Mark */
