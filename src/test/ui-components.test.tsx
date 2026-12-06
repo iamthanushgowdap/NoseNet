@@ -96,7 +96,7 @@ describe('UI Components & Responsive Assessor Controls', () => {
 
     const { rerender } = render(
       <ArchitecturalOutputBento
-        selectedCake="Normal Cake — Unfrozen"
+        selectedCake="Normal Cake — Unrefrigerated"
         gasHistory={[40.0, 32.0]}
         collectedReadings={[
           {
@@ -120,7 +120,7 @@ describe('UI Components & Responsive Assessor Controls', () => {
         ]}
         liveTest={{
           isTestRunning: true,
-          selectedCakeType: 'Normal Cake — Unfrozen',
+          selectedCakeType: 'Normal Cake — Unrefrigerated',
           startedAt: '2026-11-11T07:00:00Z',
           testId: 'TEST-123456',
           lastSensorReading: {
@@ -153,7 +153,7 @@ describe('UI Components & Responsive Assessor Controls', () => {
     // Once verdict arrives, raw readings section is removed and 4-tier decision matrix renders
     rerender(
       <ArchitecturalOutputBento
-        selectedCake="Normal Cake — Unfrozen"
+        selectedCake="Normal Cake — Unrefrigerated"
         gasHistory={[40.0, 32.0]}
         collectedReadings={[
           {
@@ -177,7 +177,7 @@ describe('UI Components & Responsive Assessor Controls', () => {
         ]}
         liveTest={{
           isTestRunning: false,
-          selectedCakeType: 'Normal Cake — Unfrozen',
+          selectedCakeType: 'Normal Cake — Unrefrigerated',
           startedAt: '2026-11-11T07:00:00Z',
           testId: 'TEST-123456',
           lastSensorReading: {

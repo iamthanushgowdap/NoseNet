@@ -2,7 +2,7 @@ import { LiveSensorReading } from './serial';
 import { IndependentHumanAssessment } from './assessment';
 
 export type CakeCategory = 'Normal cake' | 'Pastry cake';
-export type StorageCondition = 'Frozen' | 'Unfrozen';
+export type StorageCondition = 'Refrigerated' | 'Unrefrigerated';
 export type TestStage = 'Room control' | 'Empty-container control' | 'Cake sample';
 
 export type TestStatus =

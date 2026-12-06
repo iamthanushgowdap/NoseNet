@@ -45,28 +45,28 @@ import { ArchitecturalOutputBento } from '@/components/dashboard/architectural-o
 
 const CAKE_OPTIONS: { id: CakeType; title: string; category: string; condition: string }[] = [
   {
-    id: 'Normal Cake — Frozen',
+    id: 'Normal Cake — Refrigerated',
     title: 'Normal Cake',
     category: 'Sponge Base',
-    condition: 'Frozen (-18°C)',
+    condition: 'Refrigerated',
   },
   {
-    id: 'Normal Cake — Unfrozen',
+    id: 'Normal Cake — Unrefrigerated',
     title: 'Normal Cake',
     category: 'Sponge Base',
-    condition: 'Unfrozen (Ambient)',
+    condition: 'Unrefrigerated (Room Temp)',
   },
   {
-    id: 'Pastry Cake — Frozen',
+    id: 'Pastry Cake — Refrigerated',
     title: 'Pastry Cake',
     category: 'Cream Filled',
-    condition: 'Frozen (-18°C)',
+    condition: 'Refrigerated',
   },
   {
-    id: 'Pastry Cake — Unfrozen',
+    id: 'Pastry Cake — Unrefrigerated',
     title: 'Pastry Cake',
     category: 'Cream Filled',
-    condition: 'Unfrozen (Ambient)',
+    condition: 'Unrefrigerated (Room Temp)',
   },
 ];
 
@@ -87,7 +87,7 @@ export default function MainDashboardPage() {
   const [statusMessage, setStatusMessage] = useState<string>('Wireless Standby');
 
   // Live Test State
-  const [selectedCake, setSelectedCake] = useState<CakeType>('Normal Cake — Unfrozen');
+  const [selectedCake, setSelectedCake] = useState<CakeType>('Normal Cake — Unrefrigerated');
   const [liveTest, setLiveTest] = useState<LiveTestState | null>(null);
   const [activeTestId, setActiveTestId] = useState<string | null>(null);
   const activeTestIdRef = useRef<string | null>(null);

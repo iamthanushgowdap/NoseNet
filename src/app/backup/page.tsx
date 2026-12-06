@@ -258,7 +258,7 @@ export default function BackupPage() {
                 <h4 className="text-xs font-bold text-white">Sample Metadata CSV</h4>
               </div>
               <p className="text-[11px] text-neutral-400 leading-snug">
-                Cake categories (Normal vs Pastry), storage (Frozen vs Unfrozen), replicates, mass.
+                Cake categories (Normal vs Pastry), storage (Refrigerated vs Unrefrigerated), replicates, mass.
               </p>
             </div>
             <Button

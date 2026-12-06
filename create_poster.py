@@ -763,7 +763,7 @@ html_content = f"""<!DOCTYPE html>
                   S = [ (R<sub>comp</sub> &minus; R<sub>0</sub>) / R<sub>0</sub> ] &times; 100%
                 </div>
                 <p style="font-size: 8.8px; color: var(--text-muted);">
-                  Baseline Registry R<sub>0</sub>: Normal Unfrozen (36.80 k&Omega;) | Normal Frozen (46.80 k&Omega;) | Pastry Unfrozen (40.05 k&Omega;) | Pastry Frozen (40.62 k&Omega;).
+                  Baseline Registry R<sub>0</sub>: Normal Unrefrigerated (36.80 k&Omega;) | Normal Refrigerated (46.80 k&Omega;) | Pastry Unrefrigerated (40.05 k&Omega;) | Pastry Refrigerated (40.62 k&Omega;).
                 </p>
               </div>
             </div>
@@ -828,7 +828,7 @@ html_content = f"""<!DOCTYPE html>
           </div>
           <div class="card-content">
             <p>
-              A 7-day longitudinal degradation study comprising <strong>52 empirical records across 13 epochs (0h to 168h)</strong> was executed across Normal and Pastry cakes under Ambient (24–28&deg;C) and Frozen (&minus;18&deg;C) environments:
+              A 7-day longitudinal degradation study comprising <strong>52 empirical records across 13 epochs (0h to 168h)</strong> was executed across Normal and Pastry cakes under Unrefrigerated Ambient and Refrigerated environments:
             </p>
 
             <table class="custom-table">
@@ -843,28 +843,28 @@ html_content = f"""<!DOCTYPE html>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Pastry Cake (Ambient)</strong></td>
+                  <td><strong>Pastry Cake (Unrefrigerated)</strong></td>
                   <td>40.05 k&Omega; (0%)</td>
                   <td>14.80 k&Omega; (&minus;63%)</td>
                   <td><strong>7.90 k&Omega; (&minus;80.3%)</strong></td>
                   <td><span class="badge-spoiled">Spoiled</span></td>
                 </tr>
                 <tr>
-                  <td><strong>Pastry Cake (Frozen)</strong></td>
+                  <td><strong>Pastry Cake (Refrigerated)</strong></td>
                   <td>40.62 k&Omega; (0%)</td>
                   <td>41.80 k&Omega; (+2.9%)</td>
                   <td><strong>41.60 k&Omega; (+2.4%)</strong></td>
                   <td><span class="badge-fair">Fairly Fresh</span></td>
                 </tr>
                 <tr>
-                  <td><strong>Normal Cake (Ambient)</strong></td>
+                  <td><strong>Normal Cake (Unrefrigerated)</strong></td>
                   <td>36.80 k&Omega; (0%)</td>
                   <td>28.50 k&Omega; (&minus;22.5%)</td>
                   <td><strong>23.90 k&Omega; (&minus;35.1%)</strong></td>
                   <td><span class="badge-stale">Stale</span></td>
                 </tr>
                 <tr>
-                  <td><strong>Normal Cake (Frozen)</strong></td>
+                  <td><strong>Normal Cake (Refrigerated)</strong></td>
                   <td>46.80 k&Omega; (0%)</td>
                   <td>46.90 k&Omega; (+0.2%)</td>
                   <td><strong>46.85 k&Omega; (+0.1%)</strong></td>
@@ -875,10 +875,10 @@ html_content = f"""<!DOCTYPE html>
 
             <ul style="padding-left: 14px; margin-top: 3px; display: flex; flex-direction: column; gap: 3px;">
               <li>
-                <strong>Critical Validation:</strong> Ambient Pastry Cake suffered an <strong>80.3% resistance collapse</strong> due to rapid lactic/acetic acid souring in the dairy filling.
+                <strong>Critical Validation:</strong> Unrefrigerated Pastry Cake suffered an <strong>80.3% resistance collapse</strong> due to rapid lactic/acetic acid souring in the dairy filling.
               </li>
               <li>
-                <strong>Cryogenic Stability:</strong> Freezing (&minus;18&deg;C) effectively inhibited bacterial metabolism, maintaining gas resistance stable (&gt; 41.5 k&Omega;) over 168 hours.
+                <strong>Refrigerated Stability:</strong> Refrigeration effectively inhibited bacterial metabolism, maintaining gas resistance stable (&gt; 41.5 k&Omega;) over 168 hours.
               </li>
               <li>
                 <strong>Operational Metric:</strong> Achieved <strong>100% classification fidelity</strong> across 52 trials with non-contact sampling in &lt; 60 seconds at ultra-low BOM cost (&lt; $35).

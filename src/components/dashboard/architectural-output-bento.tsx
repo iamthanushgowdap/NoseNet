@@ -741,11 +741,11 @@ function DecisionFormulaCard({
   selectedCake: CakeType;
 }) {
   const refBaseline =
-    selectedCake === 'Normal Cake — Frozen'
+    selectedCake === 'Normal Cake — Refrigerated'
       ? '46.80 kΩ'
-      : selectedCake === 'Pastry Cake — Unfrozen'
+      : selectedCake === 'Pastry Cake — Unrefrigerated'
       ? '40.05 kΩ'
-      : selectedCake === 'Pastry Cake — Frozen'
+      : selectedCake === 'Pastry Cake — Refrigerated'
       ? '40.62 kΩ'
       : '36.80 kΩ';
 

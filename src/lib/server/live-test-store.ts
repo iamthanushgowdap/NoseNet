@@ -7,10 +7,24 @@ import {
 } from '@/lib/supabase/supabase-client';
 
 export type CakeType =
-  | 'Normal Cake — Frozen'
-  | 'Normal Cake — Unfrozen'
-  | 'Pastry Cake — Frozen'
-  | 'Pastry Cake — Unfrozen';
+  | 'Normal Cake — Refrigerated'
+  | 'Normal Cake — Unrefrigerated'
+  | 'Pastry Cake — Refrigerated'
+  | 'Pastry Cake — Unrefrigerated';
+
+export function normalizeCakeType(raw?: string | null): CakeType {
+  const val = (raw || '').trim();
+  if (val === 'Normal Cake — Refrigerated' || val === 'Normal Cake — Frozen') {
+    return 'Normal Cake — Refrigerated';
+  }
+  if (val === 'Pastry Cake — Refrigerated' || val === 'Pastry Cake — Frozen') {
+    return 'Pastry Cake — Refrigerated';
+  }
+  if (val === 'Pastry Cake — Unrefrigerated' || val === 'Pastry Cake — Unfrozen') {
+    return 'Pastry Cake — Unrefrigerated';
+  }
+  return 'Normal Cake — Unrefrigerated';
+}
 
 export type FreshnessVerdict = 'Fresh' | 'Fairly Fresh' | 'Stale' | 'Spoiled' | 'Not Fresh';
 
@@ -46,7 +60,7 @@ declare global {
 class LiveTestStore {
   private state: LiveTestState = {
     isTestRunning: false,
-    selectedCakeType: 'Normal Cake — Unfrozen',
+    selectedCakeType: 'Normal Cake — Unrefrigerated',
     startedAt: null,
     testId: null,
     lastSensorReading: null,
@@ -78,7 +92,7 @@ class LiveTestStore {
         const supabaseState = await getSupabaseLiveState();
         if (supabaseState) {
           this.state.isTestRunning = supabaseState.isTestRunning;
-          if (supabaseState.selectedCakeType) this.state.selectedCakeType = supabaseState.selectedCakeType;
+          if (supabaseState.selectedCakeType) this.state.selectedCakeType = normalizeCakeType(supabaseState.selectedCakeType);
           if (supabaseState.testId) this.state.testId = supabaseState.testId;
           this.state.verdict = supabaseState.verdict;
           this.state.freshnessScore = supabaseState.freshnessScore;

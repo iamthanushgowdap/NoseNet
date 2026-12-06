@@ -169,17 +169,17 @@ export class BackupService {
 
     const exp2: Experiment = {
       id: 'EXP-2026-002',
-      name: 'Frozen Storage Stability Benchmark',
+      name: 'Refrigerated Storage Stability Benchmark',
       description:
-        'Evaluating the efficacy of sub-zero frozen storage (-18°C) on delaying moisture migration and volatile spoilage markers in cream-filled pastry cakes.',
+        'Evaluating the efficacy of refrigerated cold storage on delaying moisture migration and volatile spoilage markers in cream-filled pastry cakes.',
       createdAt: '2026-10-26T10:00:00.000Z',
       testDate: '2026-10-26',
       protocolNotes:
-        'Thawed at 22°C for 30 minutes before headspace aspiration. Compare against unfrozen parallel batch.',
+        'Equilibrated at room temperature for 30 minutes before headspace aspiration. Compare against unrefrigerated parallel batch.',
       plannedDurationMinutes: 45,
       actualDurationMinutes: 42,
       status: 'Active',
-      sampleIds: ['SMP-NC-FZ-03', 'SMP-PC-FZ-04'],
+      sampleIds: ['SMP-NC-RF-03', 'SMP-PC-RF-04'],
       controls: {
         roomStageCompleted: true,
         roomBaselineResistanceKohm: 55.1,
@@ -192,23 +192,23 @@ export class BackupService {
 
     const samples: Sample[] = [
       {
-        id: 'SMP-NC-UF-01',
+        id: 'SMP-NC-UR-01',
         experimentId: 'EXP-2026-001',
         category: 'Normal Cake',
-        storageCondition: 'Unfrozen',
+        storageCondition: 'Unrefrigerated',
         replicateNumber: 'Sample 1',
         testDateTime: '2026-10-25T10:30:00.000Z',
         massGrams: 45.2,
-        notes: 'Freshly baked sponge cake, kept at 24°C for 4 hours. No visual mould.',
+        notes: 'Freshly baked sponge cake, kept at room temperature for 4 hours. No visual mould.',
         status: 'Completed',
         createdAt: '2026-10-25T09:30:00.000Z',
         updatedAt: '2026-10-25T11:00:00.000Z',
       },
       {
-        id: 'SMP-PC-UF-02',
+        id: 'SMP-PC-UR-02',
         experimentId: 'EXP-2026-001',
         category: 'Pastry Cake',
-        storageCondition: 'Unfrozen',
+        storageCondition: 'Unrefrigerated',
         replicateNumber: 'Sample 1',
         testDateTime: '2026-10-25T11:45:00.000Z',
         massGrams: 52.8,
@@ -218,36 +218,36 @@ export class BackupService {
         updatedAt: '2026-10-25T12:15:00.000Z',
       },
       {
-        id: 'SMP-NC-FZ-03',
+        id: 'SMP-NC-RF-03',
         experimentId: 'EXP-2026-002',
         category: 'Normal Cake',
-        storageCondition: 'Frozen',
+        storageCondition: 'Refrigerated',
         replicateNumber: 'Sample 1',
         testDateTime: '2026-10-26T11:00:00.000Z',
         massGrams: 46.0,
-        notes: 'Stored in deep freezer for 5 days. Thawed for 30 mins before headspace reading.',
+        notes: 'Stored in refrigerator for 5 days. Equilibrated for 30 mins before headspace reading.',
         status: 'Completed',
         createdAt: '2026-10-26T10:15:00.000Z',
         updatedAt: '2026-10-26T11:30:00.000Z',
       },
       {
-        id: 'SMP-PC-FZ-04',
+        id: 'SMP-PC-RF-04',
         experimentId: 'EXP-2026-002',
         category: 'Pastry Cake',
-        storageCondition: 'Frozen',
+        storageCondition: 'Refrigerated',
         replicateNumber: 'Sample 1',
         testDateTime: '2026-10-26T12:00:00.000Z',
         massGrams: 51.5,
-        notes: 'Frozen pastry cake. Excellent structural integrity and zero off-odor.',
+        notes: 'Refrigerated pastry cake. Excellent structural integrity and zero off-odor.',
         status: 'Completed',
         createdAt: '2026-10-26T10:20:00.000Z',
         updatedAt: '2026-10-26T12:45:00.000Z',
       },
       {
-        id: 'SMP-NC-UF-05',
+        id: 'SMP-NC-UR-05',
         experimentId: 'EXP-2026-001',
         category: 'Normal Cake',
-        storageCondition: 'Unfrozen',
+        storageCondition: 'Unrefrigerated',
         replicateNumber: 'Sample 2',
         testDateTime: '2026-10-27T08:00:00.000Z',
         massGrams: 44.8,
@@ -258,16 +258,16 @@ export class BackupService {
       },
     ];
 
-    // Realistic ESP32 sensor readings for SMP-NC-UF-01 across ROOM, EMPTY_CONTAINER, and CAKE
+    // Realistic ESP32 sensor readings for SMP-NC-UR-01 across ROOM, EMPTY_CONTAINER, and CAKE
     const readings: SensorReading[] = [];
     const nowIso = new Date().toISOString();
 
     // ROOM stage (0 to 50s, step 5s)
     for (let t = 0; t <= 50; t += 5) {
       readings.push({
-        id: `EXP-2026-001_SMP-NC-UF-01_ROOM_${t}`,
+        id: `EXP-2026-001_SMP-NC-UR-01_ROOM_${t}`,
         experimentId: 'EXP-2026-001',
-        sampleId: 'SMP-NC-UF-01',
+        sampleId: 'SMP-NC-UR-01',
         stage: 'ROOM',
         sampleNo: 1,
         elapsedSeconds: t,
@@ -284,9 +284,9 @@ export class BackupService {
     // EMPTY_CONTAINER stage (55 to 110s, step 5s)
     for (let t = 55; t <= 110; t += 5) {
       readings.push({
-        id: `EXP-2026-001_SMP-NC-UF-01_EMPTY_CONTAINER_${t}`,
+        id: `EXP-2026-001_SMP-NC-UR-01_EMPTY_CONTAINER_${t}`,
         experimentId: 'EXP-2026-001',
-        sampleId: 'SMP-NC-UF-01',
+        sampleId: 'SMP-NC-UR-01',
         stage: 'EMPTY_CONTAINER',
         sampleNo: 1,
         elapsedSeconds: t,
@@ -306,9 +306,9 @@ export class BackupService {
       // Fresh cake produces slight resistance rise as moisture and volatile profile stabilizes
       const gasKohm = 52.8 + (relT * 0.15) - Math.sin(relT / 20) * 1.2;
       readings.push({
-        id: `EXP-2026-001_SMP-NC-UF-01_CAKE_${t}`,
+        id: `EXP-2026-001_SMP-NC-UR-01_CAKE_${t}`,
         experimentId: 'EXP-2026-001',
-        sampleId: 'SMP-NC-UF-01',
+        sampleId: 'SMP-NC-UR-01',
         stage: 'CAKE',
         sampleNo: 1,
         elapsedSeconds: t,
@@ -322,12 +322,12 @@ export class BackupService {
       });
     }
 
-    // Also add readings for aged Pastry Cake SMP-PC-UF-02 showing significant drop in gas resistance (higher VOC / volatile emissions)
+    // Also add readings for aged Pastry Cake SMP-PC-UR-02 showing significant drop in gas resistance (higher VOC / volatile emissions)
     for (let t = 0; t <= 40; t += 5) {
       readings.push({
-        id: `EXP-2026-001_SMP-PC-UF-02_ROOM_${t}`,
+        id: `EXP-2026-001_SMP-PC-UR-02_ROOM_${t}`,
         experimentId: 'EXP-2026-001',
-        sampleId: 'SMP-PC-UF-02',
+        sampleId: 'SMP-PC-UR-02',
         stage: 'ROOM',
         sampleNo: 1,
         elapsedSeconds: t,
@@ -345,9 +345,9 @@ export class BackupService {
       // Aged pastry with fermented cream drops gas resistance noticeably to 22-26 kOhm
       const gasKohm = Math.max(21.5, 53.0 - (relT * 0.28));
       readings.push({
-        id: `EXP-2026-001_SMP-PC-UF-02_CAKE_${t}`,
+        id: `EXP-2026-001_SMP-PC-UR-02_CAKE_${t}`,
         experimentId: 'EXP-2026-001',
-        sampleId: 'SMP-PC-UF-02',
+        sampleId: 'SMP-PC-UR-02',
         stage: 'CAKE',
         sampleNo: 1,
         elapsedSeconds: t,
@@ -365,7 +365,7 @@ export class BackupService {
       {
         id: 'asm_001',
         experimentId: 'EXP-2026-001',
-        sampleId: 'SMP-NC-UF-01',
+        sampleId: 'SMP-NC-UR-01',
         assessorName: 'Dr. S. Nair (Faculty Advisor)',
         assessorId: 'usr_snair',
         label: 'Fresh',
@@ -376,7 +376,7 @@ export class BackupService {
       {
         id: 'asm_002',
         experimentId: 'EXP-2026-001',
-        sampleId: 'SMP-NC-UF-01',
+        sampleId: 'SMP-NC-UR-01',
         assessorName: 'Rahul Verma (Student Assessor)',
         assessorId: 'usr_rverma',
         label: 'Fresh',
@@ -387,7 +387,7 @@ export class BackupService {
       {
         id: 'asm_003',
         experimentId: 'EXP-2026-001',
-        sampleId: 'SMP-PC-UF-02',
+        sampleId: 'SMP-PC-UR-02',
         assessorName: 'Dr. S. Nair (Faculty Advisor)',
         assessorId: 'usr_snair',
         label: 'Not Good',
@@ -398,7 +398,7 @@ export class BackupService {
       {
         id: 'asm_004',
         experimentId: 'EXP-2026-002',
-        sampleId: 'SMP-PC-FZ-04',
+        sampleId: 'SMP-PC-RF-04',
         assessorName: 'Ananya Roy (Assessor)',
         assessorId: 'usr_aroy',
         label: 'Fresh',
@@ -406,11 +406,11 @@ export class BackupService {
         notes: 'Cold stabilization retained pleasant vanilla custard aroma.',
         createdAt: '2026-10-26T12:50:00.000Z',
       },
-      // Disagreement scenario on sample SMP-NC-UF-05 to demonstrate disagreement detection
+      // Disagreement scenario on sample SMP-NC-UR-05 to demonstrate disagreement detection
       {
         id: 'asm_005',
         experimentId: 'EXP-2026-001',
-        sampleId: 'SMP-NC-UF-05',
+        sampleId: 'SMP-NC-UR-05',
         assessorName: 'Rahul Verma (Student Assessor)',
         assessorId: 'usr_rverma',
         label: 'Average',
@@ -421,7 +421,7 @@ export class BackupService {
       {
         id: 'asm_006',
         experimentId: 'EXP-2026-001',
-        sampleId: 'SMP-NC-UF-05',
+        sampleId: 'SMP-NC-UR-05',
         assessorName: 'Ananya Roy (Assessor)',
         assessorId: 'usr_aroy',
         label: 'Not Good',

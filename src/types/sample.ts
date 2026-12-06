@@ -1,12 +1,18 @@
 export type CakeCategory = 'Normal Cake' | 'Pastry Cake';
-export type StorageCondition = 'Unfrozen' | 'Frozen';
+export type StorageCondition = 'Unrefrigerated' | 'Refrigerated';
 export type SampleTestStatus = 'Planned' | 'Testing' | 'Completed' | 'Invalid';
 
 export type CakeCombination =
-  | 'Normal Cake — Unfrozen'
-  | 'Normal Cake — Frozen'
-  | 'Pastry Cake — Unfrozen'
-  | 'Pastry Cake — Frozen';
+  | 'Normal Cake — Unrefrigerated'
+  | 'Normal Cake — Refrigerated'
+  | 'Pastry Cake — Unrefrigerated'
+  | 'Pastry Cake — Refrigerated';
+
+export function normalizeStorageCondition(raw?: string | null): StorageCondition {
+  const val = (raw || '').trim().toLowerCase();
+  if (val === 'refrigerated' || val === 'frozen') return 'Refrigerated';
+  return 'Unrefrigerated';
+}
 
 export interface Sample {
   id: string; // e.g. "SMP-001"

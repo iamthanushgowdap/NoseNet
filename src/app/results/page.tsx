@@ -154,7 +154,7 @@ function ComparisonContent() {
             </span>
           </div>
           <p className="text-xs text-neutral-400 mt-1 max-w-2xl">
-            Side-by-side evaluation of BME688 gas resistance curves across storage conditions (Frozen vs Unfrozen) and cake categories (Normal vs Pastry).
+            Side-by-side evaluation of BME688 gas resistance curves across storage conditions (Refrigerated vs Unrefrigerated) and cake categories (Normal vs Pastry).
           </p>
         </div>
 

@@ -24,7 +24,7 @@ describe('JSON Backup and Safe Restoration', () => {
       id: 'SMP-BKP',
       experimentId: 'EXP-BKP',
       category: 'Normal Cake',
-      storageCondition: 'Frozen',
+      storageCondition: 'Refrigerated',
       replicateNumber: 'Sample 1',
       testDateTime: new Date().toISOString(),
     });

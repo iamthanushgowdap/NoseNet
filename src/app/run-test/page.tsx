@@ -50,7 +50,7 @@ export default function RunTestPage() {
   // Form config state
   const [sampleId, setSampleId] = useState('SMP-001');
   const [cakeCategory, setCakeCategory] = useState<CakeCategory>('Normal cake');
-  const [storageCondition, setStorageCondition] = useState<StorageCondition>('Unfrozen');
+  const [storageCondition, setStorageCondition] = useState<StorageCondition>('Unrefrigerated');
   const [stage, setStage] = useState<TestStage>('Cake sample');
   const [plannedDurationSeconds, setPlannedDurationSeconds] = useState(360);
   const [operatorNotes, setOperatorNotes] = useState('');
@@ -291,8 +291,8 @@ export default function RunTestPage() {
                     onChange={(e) => setStorageCondition(e.target.value as StorageCondition)}
                     className="w-full px-3 py-2 rounded-md bg-neutral-950 border border-neutral-800 text-xs text-white focus:outline-none focus:border-white disabled:opacity-50"
                   >
-                    <option value="Unfrozen">Unfrozen (Ambient/Chilled)</option>
-                    <option value="Frozen">Frozen (-18°C)</option>
+                    <option value="Unrefrigerated">Unrefrigerated (Room Temp)</option>
+                    <option value="Refrigerated">Refrigerated (Cold Storage)</option>
                   </select>
                 </div>
               </div>
@@ -346,7 +346,7 @@ export default function RunTestPage() {
               </div>
 
               <div className="p-2.5 rounded bg-neutral-950 border border-neutral-800 text-[11px] text-neutral-400">
-                <strong className="text-white">Note:</strong> Do not assume frozen indicates fresh or unfrozen indicates spoiled. The system preserves actual sensor measurements without preconception.
+                <strong className="text-white">Note:</strong> Do not assume refrigerated indicates fresh or unrefrigerated indicates spoiled. The system preserves actual sensor measurements without preconception.
               </div>
             </div>
           </div>

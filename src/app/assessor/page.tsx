@@ -15,7 +15,7 @@ import {
   RotateCcw,
   FlaskConical,
 } from 'lucide-react';
-import { FreshnessVerdict, LiveTestState } from '@/lib/server/live-test-store';
+import { FreshnessVerdict, LiveTestState, normalizeCakeType } from '@/lib/server/live-test-store';
 import {
   broadcastLiveSync,
   ChamberMaterialType,
@@ -109,7 +109,7 @@ export default function HiddenAssessorPage() {
               verdictSubmittedAt: null,
               assessorName: null,
             }),
-            selectedCakeType: (msg.cakeType as any) || 'Normal Cake — Unfrozen',
+            selectedCakeType: normalizeCakeType(msg.cakeType),
             verdict: null,
             freshnessScore: null,
           }));
@@ -121,7 +121,7 @@ export default function HiddenAssessorPage() {
           recordedDurationRef.current = null;
           setLiveTest({
             isTestRunning: true,
-            selectedCakeType: msg.cakeType || 'Normal Cake — Unfrozen',
+            selectedCakeType: normalizeCakeType(msg.cakeType),
             startedAt: startIso,
             testId: msg.testId || `TEST-${Date.now().toString().slice(-6)}`,
             lastSensorReading: null,
@@ -321,7 +321,7 @@ export default function HiddenAssessorPage() {
     setRefreshNotice('Try Again sent — restarting station test...');
 
     const retryToken = `TRY_AGAIN_REQUESTED|${Date.now()}`;
-    const currentCake = liveTest?.selectedCakeType || 'Normal Cake — Unfrozen';
+    const currentCake = liveTest?.selectedCakeType || 'Normal Cake — Unrefrigerated';
 
     broadcastLiveSync({
       type: 'TRY_AGAIN',
@@ -368,7 +368,7 @@ export default function HiddenAssessorPage() {
     }
 
     const currentTestId = liveTest?.testId || `TEST-${Date.now().toString().slice(-6)}`;
-    const currentCake = liveTest?.selectedCakeType || 'Normal Cake — Unfrozen';
+    const currentCake = liveTest?.selectedCakeType || 'Normal Cake — Unrefrigerated';
 
     // Deterministic slight jitter seeded from testId digits so scores look natural per test
     const seedDigit = Number(currentTestId.replace(/\D/g, '').slice(-2) || '42') % 10;
@@ -668,7 +668,7 @@ export default function HiddenAssessorPage() {
             </span>
             <div className="flex items-center justify-between gap-2">
               <div className="text-sm font-bold text-white">
-                {liveTest?.selectedCakeType || 'Normal Cake — Unfrozen'}
+                {liveTest?.selectedCakeType || 'Normal Cake — Unrefrigerated'}
               </div>
               {liveTest?.testId && (
                 <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-neutral-900 text-neutral-400 border border-neutral-800">

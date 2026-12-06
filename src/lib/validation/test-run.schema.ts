@@ -7,7 +7,7 @@ export const TestRunConfigSchema = z.object({
     .max(50, 'Sample ID too long')
     .regex(/^[a-zA-Z0-9_\-\.\s]+$/, 'Sample ID contains invalid characters'),
   cakeCategory: z.enum(['Normal cake', 'Pastry cake']),
-  storageCondition: z.enum(['Frozen', 'Unfrozen']),
+  storageCondition: z.enum(['Refrigerated', 'Unrefrigerated']),
   stage: z.enum(['Room control', 'Empty-container control', 'Cake sample']),
   plannedDurationSeconds: z
     .number()
@@ -27,7 +27,7 @@ export const TestRunSchema = z.object({
   id: z.string().min(1),
   sampleId: z.string().min(1),
   cakeCategory: z.enum(['Normal cake', 'Pastry cake']),
-  storageCondition: z.enum(['Frozen', 'Unfrozen']),
+  storageCondition: z.enum(['Refrigerated', 'Unrefrigerated']),
   stage: z.enum(['Room control', 'Empty-container control', 'Cake sample']),
   operatorNotes: z.string().optional(),
   status: z.enum(['Preparing', 'Running', 'Paused', 'Completed', 'Interrupted', 'Invalid']),

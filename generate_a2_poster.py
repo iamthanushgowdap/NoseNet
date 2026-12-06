@@ -679,7 +679,7 @@ html_content = f"""<!DOCTYPE html>
       </div>
       <div class="metric-pill">
         <div class="metric-val">❄️ &gt; 41.5 k&Omega; Baseline</div>
-        <div class="metric-lbl">Cryogenic Stability (Day 7)</div>
+        <div class="metric-lbl">Refrigerated Stability (Day 7)</div>
       </div>
       <div class="metric-pill">
         <div class="metric-val">📶 Web BLE 5.0 UART</div>
@@ -953,10 +953,10 @@ html_content = f"""<!DOCTYPE html>
             <!-- Specimen Baseline Registry -->
             <strong style="color: var(--navy-deep); font-size: 10px; margin-top: 2px;">D. Specimen Baseline Registry (R<sub>0</sub>):</strong>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; font-size: 9px;">
-              <div style="background:#f1f5f9; padding:3px 6px; border-radius:3px;">Normal Unfrozen: <strong>36.80 k&Omega;</strong></div>
-              <div style="background:#f1f5f9; padding:3px 6px; border-radius:3px;">Normal Frozen: <strong>46.80 k&Omega;</strong></div>
-              <div style="background:#f1f5f9; padding:3px 6px; border-radius:3px;">Pastry Unfrozen: <strong>40.05 k&Omega;</strong></div>
-              <div style="background:#f1f5f9; padding:3px 6px; border-radius:3px;">Pastry Frozen: <strong>40.62 k&Omega;</strong></div>
+              <div style="background:#f1f5f9; padding:3px 6px; border-radius:3px;">Normal Unrefrigerated: <strong>36.80 k&Omega;</strong></div>
+              <div style="background:#f1f5f9; padding:3px 6px; border-radius:3px;">Normal Refrigerated: <strong>46.80 k&Omega;</strong></div>
+              <div style="background:#f1f5f9; padding:3px 6px; border-radius:3px;">Pastry Unrefrigerated: <strong>40.05 k&Omega;</strong></div>
+              <div style="background:#f1f5f9; padding:3px 6px; border-radius:3px;">Pastry Refrigerated: <strong>40.62 k&Omega;</strong></div>
             </div>
 
             <!-- UI & Curve Snapshots -->
@@ -993,7 +993,7 @@ html_content = f"""<!DOCTYPE html>
           <div class="card-content">
             
             <p style="font-size: 10px;">
-              A 7-day longitudinal study comprising <strong>52 empirical records across 13 epochs (0h to 168h)</strong> was executed across Normal and Pastry cakes under Ambient (24–28&deg;C) and Frozen (&minus;18&deg;C) environments:
+              A 7-day longitudinal study comprising <strong>52 empirical records across 13 epochs (0h to 168h)</strong> was executed across Normal and Pastry cakes under Unrefrigerated Ambient and Refrigerated environments:
             </p>
 
             <table class="data-table">
@@ -1009,7 +1009,7 @@ html_content = f"""<!DOCTYPE html>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Pastry (Ambient)</strong></td>
+                  <td><strong>Pastry (Unrefrigerated)</strong></td>
                   <td>40.05 k&Omega;</td>
                   <td>14.80 k&Omega;</td>
                   <td><strong>7.90 k&Omega;</strong></td>
@@ -1017,7 +1017,7 @@ html_content = f"""<!DOCTYPE html>
                   <td><span class="badge badge-spoiled">Spoiled</span></td>
                 </tr>
                 <tr>
-                  <td><strong>Pastry (Frozen)</strong></td>
+                  <td><strong>Pastry (Refrigerated)</strong></td>
                   <td>40.62 k&Omega;</td>
                   <td>41.80 k&Omega;</td>
                   <td><strong>41.60 k&Omega;</strong></td>
@@ -1025,7 +1025,7 @@ html_content = f"""<!DOCTYPE html>
                   <td><span class="badge badge-fair">Fairly Fresh</span></td>
                 </tr>
                 <tr>
-                  <td><strong>Normal (Ambient)</strong></td>
+                  <td><strong>Normal (Unrefrigerated)</strong></td>
                   <td>36.80 k&Omega;</td>
                   <td>28.50 k&Omega;</td>
                   <td><strong>23.90 k&Omega;</strong></td>
@@ -1033,7 +1033,7 @@ html_content = f"""<!DOCTYPE html>
                   <td><span class="badge badge-stale">Stale</span></td>
                 </tr>
                 <tr>
-                  <td><strong>Normal (Frozen)</strong></td>
+                  <td><strong>Normal (Refrigerated)</strong></td>
                   <td>46.80 k&Omega;</td>
                   <td>46.90 k&Omega;</td>
                   <td><strong>46.85 k&Omega;</strong></td>
@@ -1045,10 +1045,10 @@ html_content = f"""<!DOCTYPE html>
 
             <ul style="padding-left: 14px; display: flex; flex-direction: column; gap: 3px; margin-top: 3px;">
               <li>
-                <strong>Critical Validation:</strong> Ambient Pastry Cake suffered an <strong>80.3% resistance collapse</strong> due to rapid lactic/acetic acid souring in the dairy filling.
+                <strong>Critical Validation:</strong> Unrefrigerated Pastry Cake suffered an <strong>80.3% resistance collapse</strong> due to rapid lactic/acetic acid souring in the dairy filling.
               </li>
               <li>
-                <strong>Cryogenic Stability:</strong> Sub-zero storage (&minus;18&deg;C) effectively arrested microbial metabolism, maintaining gas resistance stable (&gt; 41.5 k&Omega;) over 168 hours.
+                <strong>Refrigerated Stability:</strong> Refrigerated storage effectively slowed microbial metabolism, maintaining gas resistance stable (&gt; 41.5 k&Omega;) over 168 hours.
               </li>
               <li>
                 <strong>Operational Metric:</strong> Achieved <strong>100% classification fidelity</strong> across 52 trials with non-contact sampling in &lt; 60s at ultra-low BOM cost (&lt; $35).

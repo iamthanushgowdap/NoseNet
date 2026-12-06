@@ -178,8 +178,8 @@ export default function TestHistoryPage() {
               className="w-full px-3 py-2 bg-neutral-900 border border-neutral-800 rounded-lg text-xs text-white focus:outline-none focus:border-neutral-500"
             >
               <option value="all">All Storage Conditions</option>
-              <option value="unfrozen">Unfrozen (ambient / counter)</option>
-              <option value="frozen">Frozen (cold storage)</option>
+              <option value="Unrefrigerated">Unrefrigerated (Room Temp)</option>
+              <option value="Refrigerated">Refrigerated (Cold Storage)</option>
             </select>
           </div>
 

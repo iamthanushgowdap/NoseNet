@@ -114,7 +114,7 @@ function SamplesContent() {
             <span>Cake Sample Management</span>
           </h1>
           <p className="text-xs text-neutral-400 mt-1">
-            Registered specimens across Normal Cake & Pastry Cake, Frozen & Unfrozen storage conditions.
+            Registered specimens across Normal Cake & Pastry Cake, Refrigerated & Unrefrigerated storage conditions.
           </p>
         </div>
 
@@ -178,8 +178,8 @@ function SamplesContent() {
             className="w-full px-3 py-2 rounded-lg bg-black border border-neutral-800 text-xs text-white focus:outline-none focus:border-white"
           >
             <option value="ALL" className="bg-black text-white">All Storage Conditions</option>
-            <option value="Unfrozen" className="bg-black text-white">Unfrozen (Ambient)</option>
-            <option value="Frozen" className="bg-black text-white">Frozen (-18°C)</option>
+            <option value="Unrefrigerated" className="bg-black text-white">Unrefrigerated (Room Temp)</option>
+            <option value="Refrigerated" className="bg-black text-white">Refrigerated (Cold Storage)</option>
           </select>
         </div>
 
@@ -258,7 +258,7 @@ function SamplesContent() {
                       <div className="text-[11px] text-neutral-300 mt-0.5">
                         <span
                           className={`inline-block w-1.5 h-1.5 rounded-full mr-1.5 ${
-                            s.storageCondition === 'Frozen' ? 'bg-white' : 'bg-neutral-400'
+                            s.storageCondition === 'Refrigerated' ? 'bg-white' : 'bg-neutral-400'
                           }`}
                         />
                         {s.storageCondition}

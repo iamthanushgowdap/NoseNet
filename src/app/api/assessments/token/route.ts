@@ -6,7 +6,7 @@ const CreateTokenSchema = z.object({
   testId: z.string().min(1, 'Test ID is required'),
   sampleId: z.string().min(1, 'Sample ID is required'),
   cakeCategory: z.enum(['Normal cake', 'Pastry cake']),
-  storageCondition: z.enum(['Frozen', 'Unfrozen']),
+  storageCondition: z.enum(['Refrigerated', 'Unrefrigerated']),
 });
 
 export async function POST(req: NextRequest) {

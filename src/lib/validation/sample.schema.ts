@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const CakeCategorySchema = z.enum(['Normal Cake', 'Pastry Cake']);
-export const StorageConditionSchema = z.enum(['Unfrozen', 'Frozen']);
+export const StorageConditionSchema = z.enum(['Unrefrigerated', 'Refrigerated']);
 export const SampleTestStatusSchema = z.enum(['Planned', 'Testing', 'Completed', 'Invalid']);
 
 export const SampleSchema = z.object({

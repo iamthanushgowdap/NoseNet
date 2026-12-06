@@ -57,7 +57,7 @@ describe('Experiment and Sample Management', () => {
     ).rejects.toThrow(/already exists/);
   });
 
-  it('creates samples across combinations (Normal Cake vs Pastry Cake, Frozen vs Unfrozen) and preserves distinct statuses', async () => {
+  it('creates samples across combinations (Normal Cake vs Pastry Cake, Refrigerated vs Unrefrigerated) and preserves distinct statuses', async () => {
     await services.experiments.createExperiment({
       id: 'EXP-001',
       name: 'Main Experiment',
@@ -65,48 +65,48 @@ describe('Experiment and Sample Management', () => {
       plannedDurationMinutes: 60,
     });
 
-    // 1. Normal Cake — Unfrozen (Planned)
+    // 1. Normal Cake — Unrefrigerated (Planned)
     const s1 = await services.samples.createSample({
-      id: 'SMP-NC-UF-01',
+      id: 'SMP-NC-UR-01',
       experimentId: 'EXP-001',
       category: 'Normal Cake',
-      storageCondition: 'Unfrozen',
+      storageCondition: 'Unrefrigerated',
       replicateNumber: 'Sample 1',
       testDateTime: new Date().toISOString(),
       massGrams: 45.0,
       status: 'Planned',
     });
 
-    // 2. Normal Cake — Frozen (Testing)
+    // 2. Normal Cake — Refrigerated (Testing)
     const s2 = await services.samples.createSample({
-      id: 'SMP-NC-FZ-02',
+      id: 'SMP-NC-RF-02',
       experimentId: 'EXP-001',
       category: 'Normal Cake',
-      storageCondition: 'Frozen',
+      storageCondition: 'Refrigerated',
       replicateNumber: 'Sample 1',
       testDateTime: new Date().toISOString(),
       massGrams: 46.5,
       status: 'Testing',
     });
 
-    // 3. Pastry Cake — Unfrozen (Completed)
+    // 3. Pastry Cake — Unrefrigerated (Completed)
     const s3 = await services.samples.createSample({
-      id: 'SMP-PC-UF-03',
+      id: 'SMP-PC-UR-03',
       experimentId: 'EXP-001',
       category: 'Pastry Cake',
-      storageCondition: 'Unfrozen',
+      storageCondition: 'Unrefrigerated',
       replicateNumber: 'Sample 1',
       testDateTime: new Date().toISOString(),
       massGrams: 52.0,
       status: 'Completed',
     });
 
-    // 4. Pastry Cake — Frozen (Invalid)
+    // 4. Pastry Cake — Refrigerated (Invalid)
     const s4 = await services.samples.createSample({
-      id: 'SMP-PC-FZ-04',
+      id: 'SMP-PC-RF-04',
       experimentId: 'EXP-001',
       category: 'Pastry Cake',
-      storageCondition: 'Frozen',
+      storageCondition: 'Refrigerated',
       replicateNumber: 'Sample 1',
       testDateTime: new Date().toISOString(),
       massGrams: 51.2,
@@ -120,10 +120,10 @@ describe('Experiment and Sample Management', () => {
 
     // Verify samples linked to experiment
     const exp = await services.experiments.getExperimentById('EXP-001');
-    expect(exp?.sampleIds).toContain('SMP-NC-UF-01');
-    expect(exp?.sampleIds).toContain('SMP-NC-FZ-02');
-    expect(exp?.sampleIds).toContain('SMP-PC-UF-03');
-    expect(exp?.sampleIds).toContain('SMP-PC-FZ-04');
+    expect(exp?.sampleIds).toContain('SMP-NC-UR-01');
+    expect(exp?.sampleIds).toContain('SMP-NC-RF-02');
+    expect(exp?.sampleIds).toContain('SMP-PC-UR-03');
+    expect(exp?.sampleIds).toContain('SMP-PC-RF-04');
   });
 
   it('allows replicate numbers without overwriting earlier records', async () => {
@@ -138,7 +138,7 @@ describe('Experiment and Sample Management', () => {
       id: 'SMP-REP-1',
       experimentId: 'EXP-001',
       category: 'Normal Cake',
-      storageCondition: 'Unfrozen',
+      storageCondition: 'Unrefrigerated',
       replicateNumber: 'Sample 1',
       testDateTime: new Date().toISOString(),
     });
@@ -147,7 +147,7 @@ describe('Experiment and Sample Management', () => {
       id: 'SMP-REP-2',
       experimentId: 'EXP-001',
       category: 'Normal Cake',
-      storageCondition: 'Unfrozen',
+      storageCondition: 'Unrefrigerated',
       replicateNumber: 'Sample 2',
       testDateTime: new Date().toISOString(),
     });

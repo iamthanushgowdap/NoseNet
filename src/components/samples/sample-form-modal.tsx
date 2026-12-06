@@ -30,7 +30,7 @@ export function SampleFormModal({
   const [id, setId] = useState('');
   const [experimentId, setExperimentId] = useState('');
   const [category, setCategory] = useState<CakeCategory>('Normal Cake');
-  const [storageCondition, setStorageCondition] = useState<StorageCondition>('Unfrozen');
+  const [storageCondition, setStorageCondition] = useState<StorageCondition>('Unrefrigerated');
   const [replicateNumber, setReplicateNumber] = useState('Sample 1');
   const [testDateTime, setTestDateTime] = useState('');
   const [massGrams, setMassGrams] = useState<number | ''>('');
@@ -59,7 +59,7 @@ export function SampleFormModal({
       setId('');
       setExperimentId(defaultExperimentId || (experiments[0]?.id ?? ''));
       setCategory('Normal Cake');
-      setStorageCondition('Unfrozen');
+      setStorageCondition('Unrefrigerated');
       setReplicateNumber('Sample 1');
       setTestDateTime(new Date().toISOString().slice(0, 16));
       setMassGrams('');
@@ -214,8 +214,8 @@ export function SampleFormModal({
               onChange={(e) => setStorageCondition(e.target.value as StorageCondition)}
               className="w-full px-3 py-2 rounded-lg bg-black border border-neutral-800 text-white text-xs focus:outline-none focus:border-white"
             >
-              <option value="Unfrozen" className="bg-black text-white">Unfrozen (Ambient / Chilled)</option>
-              <option value="Frozen" className="bg-black text-white">Frozen (-18°C)</option>
+              <option value="Unrefrigerated" className="bg-black text-white">Unrefrigerated (Room Temp)</option>
+              <option value="Refrigerated" className="bg-black text-white">Refrigerated (Cold Storage)</option>
             </select>
           </div>
         </div>

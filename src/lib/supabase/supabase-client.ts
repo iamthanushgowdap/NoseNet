@@ -1,5 +1,5 @@
 // Dedicated Supabase PostgreSQL Database Adapter for NoseNet
-import { CakeType, FreshnessVerdict, LiveTestState } from '@/lib/server/live-test-store';
+import { CakeType, FreshnessVerdict, LiveTestState, normalizeCakeType } from '@/lib/server/live-test-store';
 import { decodeAssessorMeta } from '@/lib/sync/live-sync';
 
 export const SUPABASE_URL =
@@ -33,7 +33,7 @@ export async function getSupabaseLiveState(): Promise<LiveTestState | null> {
       const decoded = decodeAssessorMeta(row.assessor_name);
       return {
         isTestRunning: Boolean(row.is_test_running),
-        selectedCakeType: (row.selected_cake_type as CakeType) || 'Normal Cake — Unfrozen',
+        selectedCakeType: normalizeCakeType(row.selected_cake_type),
         startedAt: row.started_at || null,
         testId: row.test_id || null,
         lastSensorReading: null,

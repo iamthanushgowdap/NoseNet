@@ -25,7 +25,7 @@ describe('AI-Disabled State and Academic Transparency', () => {
       id: 'SMP-PAIRED-1',
       experimentId: 'EXP-1',
       category: 'Normal Cake',
-      storageCondition: 'Unfrozen',
+      storageCondition: 'Unrefrigerated',
       testDateTime: new Date().toISOString(),
     });
 
@@ -33,7 +33,7 @@ describe('AI-Disabled State and Academic Transparency', () => {
       id: 'SMP-UNPAIRED-2',
       experimentId: 'EXP-1',
       category: 'Pastry Cake',
-      storageCondition: 'Frozen',
+      storageCondition: 'Refrigerated',
       testDateTime: new Date().toISOString(),
     });
 

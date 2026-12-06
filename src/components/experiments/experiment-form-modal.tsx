@@ -210,7 +210,7 @@ export function ExperimentFormModal({
             required
             value={name}
             onChange={(e) => handleFieldChange(setName, e.target.value)}
-            placeholder="e.g. Shelf-Life Study: Normal Cake Frozen vs Room Temperature"
+            placeholder="e.g. Shelf-Life Study: Normal Cake Refrigerated vs Unrefrigerated"
             className="w-full px-3 py-2 rounded-lg bg-black border border-neutral-800 text-white placeholder:text-neutral-500 text-xs focus:outline-none focus:border-white"
           />
         </div>

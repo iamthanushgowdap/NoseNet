@@ -32,10 +32,10 @@ export function LongitudinalDatasetModal({ isOpen, onClose }: LongitudinalDatase
 
   const cakeTypes = [
     'All',
-    'Normal Cake — Unfrozen',
-    'Normal Cake — Frozen',
-    'Pastry Cake — Unfrozen',
-    'Pastry Cake — Frozen',
+    'Normal Cake — Unrefrigerated',
+    'Normal Cake — Refrigerated',
+    'Pastry Cake — Unrefrigerated',
+    'Pastry Cake — Refrigerated',
   ];
 
   const filteredData = datasetData.filter((row: any) => {

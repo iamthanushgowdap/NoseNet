@@ -23,7 +23,7 @@ describe('Local Persistence after Page Reload', () => {
       id: 'SMP-PERSIST-01',
       experimentId: 'EXP-PERSIST-01',
       category: 'Pastry Cake',
-      storageCondition: 'Frozen',
+      storageCondition: 'Refrigerated',
       replicateNumber: 'Sample 1',
       testDateTime: new Date().toISOString(),
     });
@@ -39,7 +39,7 @@ describe('Local Persistence after Page Reload', () => {
     const reloadedSample = await services2.samples.getSampleById('SMP-PERSIST-01');
     expect(reloadedSample).not.toBeNull();
     expect(reloadedSample?.category).toBe('Pastry Cake');
-    expect(reloadedSample?.storageCondition).toBe('Frozen');
+    expect(reloadedSample?.storageCondition).toBe('Refrigerated');
   });
 
   it('persists demo session across page reload', async () => {
