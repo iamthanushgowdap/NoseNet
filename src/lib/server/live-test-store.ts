@@ -13,17 +13,15 @@ export type CakeType =
   | 'Pastry Cake — Unrefrigerated';
 
 export function normalizeCakeType(raw?: string | null): CakeType {
-  const val = (raw || '').trim();
-  if (val === 'Normal Cake — Refrigerated' || val === 'Normal Cake — Frozen') {
-    return 'Normal Cake — Refrigerated';
+  const val = (raw || '').trim().toLowerCase();
+  const isPastry = val.includes('pastry');
+  const isRefrigerated =
+    (val.includes('refrigerated') && !val.includes('unrefrigerated')) ||
+    (val.includes('frozen') && !val.includes('unfrozen'));
+  if (isPastry) {
+    return isRefrigerated ? 'Pastry Cake — Refrigerated' : 'Pastry Cake — Unrefrigerated';
   }
-  if (val === 'Pastry Cake — Refrigerated' || val === 'Pastry Cake — Frozen') {
-    return 'Pastry Cake — Refrigerated';
-  }
-  if (val === 'Pastry Cake — Unrefrigerated' || val === 'Pastry Cake — Unfrozen') {
-    return 'Pastry Cake — Unrefrigerated';
-  }
-  return 'Normal Cake — Unrefrigerated';
+  return isRefrigerated ? 'Normal Cake — Refrigerated' : 'Normal Cake — Unrefrigerated';
 }
 
 export type FreshnessVerdict = 'Fresh' | 'Fairly Fresh' | 'Stale' | 'Spoiled' | 'Not Fresh';

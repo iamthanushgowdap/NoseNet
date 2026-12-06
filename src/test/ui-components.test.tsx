@@ -4,6 +4,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { StatusBadge } from '@/components/common/badge';
 import { ConfirmDialog } from '@/components/common/confirm-dialog';
 import { StatCard } from '@/components/dashboard/stat-card';
+import { RecentTestsLog } from '@/components/dashboard/recent-tests-log';
 import { Activity } from 'lucide-react';
 
 describe('UI Components & Responsive Assessor Controls', () => {
@@ -214,5 +215,42 @@ describe('UI Components & Responsive Assessor Controls', () => {
     const tryAgainBtn = screen.getByRole('button', { name: /Try Again/i });
     fireEvent.click(tryAgainBtn);
     expect(onTryAgain).toHaveBeenCalledTimes(1);
+  });
+
+  it('normalizes legacy Frozen/Unfrozen labels when rendering RecentTestsLog', () => {
+    render(
+      <RecentTestsLog
+        tests={[
+          {
+            id: 'TEST-600614',
+            cakeType: 'Normal Cake — Unfrozen' as any,
+            timestamp: '13:24:17',
+            gasKohm: 25.22,
+            tempC: 34.0,
+            humidity: 60.0,
+            verdict: 'Stale',
+            score: 53.4,
+            durationSeconds: 5,
+          },
+          {
+            id: 'TEST-123456',
+            cakeType: 'Pastry Cake - Frozen' as any,
+            timestamp: '13:30:00',
+            gasKohm: 41.6,
+            tempC: 25.0,
+            humidity: 58.0,
+            verdict: 'Fresh',
+            score: 94.0,
+            durationSeconds: 3,
+          },
+        ]}
+        onClear={() => {}}
+      />
+    );
+
+    expect(screen.getAllByText('Normal Cake — Unrefrigerated').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('Pastry Cake — Refrigerated').length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByText(/Unfrozen/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/\bFrozen\b/i)).not.toBeInTheDocument();
   });
 });

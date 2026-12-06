@@ -31,6 +31,7 @@ import {
   FreshnessVerdict,
   LiveSensorSnapshot,
   LiveTestState,
+  normalizeCakeType,
 } from '@/lib/server/live-test-store';
 import { broadcastLiveSync, decodeAssessorMeta, LiveSyncEvent } from '@/lib/sync/live-sync';
 import {
@@ -120,7 +121,7 @@ export default function MainDashboardPage() {
     if (!data.verdict || !data.testId) return;
     const finalVerdict: FreshnessVerdict = data.verdict;
     const currentTestId: string = data.testId;
-    const currentCake = data.selectedCakeType || selectedCake;
+    const currentCake = normalizeCakeType(data.selectedCakeType || selectedCake);
     const captured = data.lastSensorReading || latestReadingRef.current;
     const finalGas = captured?.gasResistanceKohm ?? (gasHistory.length > 0 ? gasHistory[gasHistory.length - 1] : 0);
     const finalTemp = captured?.temperatureC ?? 0;
@@ -164,7 +165,13 @@ export default function MainDashboardPage() {
       const saved = localStorage.getItem('nosenet_recent_tests');
       if (saved) {
         try {
-          setRecentTests(JSON.parse(saved));
+          const parsed = JSON.parse(saved) as RecentTestItem[];
+          const normalized = parsed.map((item) => ({
+            ...item,
+            cakeType: normalizeCakeType(item.cakeType),
+          }));
+          setRecentTests(normalized);
+          localStorage.setItem('nosenet_recent_tests', JSON.stringify(normalized));
         } catch {
           // fallback
         }
@@ -210,7 +217,7 @@ export default function MainDashboardPage() {
           const preservedCount = collectedReadingsRef.current.length;
 
           const concludedState: LiveTestState = {
-            selectedCakeType: (msg.cakeType as any) || selectedCake,
+            selectedCakeType: msg.cakeType ? normalizeCakeType(msg.cakeType) : selectedCake,
             startedAt: new Date().toISOString(),
             testId: msg.testId || `TEST-${Date.now().toString().slice(-6)}`,
             lastSensorReading: preservedLastReading,

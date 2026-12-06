@@ -1,6 +1,6 @@
 import { IStorageAdapter } from './storage-adapter';
 import { Experiment } from '@/types/experiment';
-import { Sample } from '@/types/sample';
+import { Sample, normalizeStorageCondition } from '@/types/sample';
 import { SensorReading } from '@/types/sensor';
 import { ManualAssessment } from '@/types/assessment';
 import { DemoSession } from '@/types/auth';
@@ -71,7 +71,11 @@ export class LocalStorageAdapter implements IStorageAdapter {
   }
 
   async getSamples(): Promise<Sample[]> {
-    return this.getItem<Sample[]>(STORAGE_KEYS.SAMPLES, []);
+    const samples = this.getItem<Sample[]>(STORAGE_KEYS.SAMPLES, []);
+    return samples.map((sample) => ({
+      ...sample,
+      storageCondition: normalizeStorageCondition(sample.storageCondition),
+    }));
   }
 
   async saveSamples(samples: Sample[]): Promise<void> {

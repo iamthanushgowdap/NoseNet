@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { History, ChevronDown, ChevronUp, Trash2, CheckCircle2, Clock, Thermometer, Flame } from 'lucide-react';
-import { CakeType, FreshnessVerdict } from '@/lib/server/live-test-store';
+import { CakeType, FreshnessVerdict, normalizeCakeType } from '@/lib/server/live-test-store';
 
 export interface RecentTestItem {
   id: string;
@@ -84,7 +84,7 @@ export function RecentTestsLog({ tests, onClear }: RecentTestsLogProps) {
                 {tests.map((item) => (
                   <tr key={item.id} className="hover:bg-neutral-900/40 transition">
                     <td className="py-3 text-neutral-400">{item.id}</td>
-                    <td className="py-3 text-white font-bold">{item.cakeType}</td>
+                    <td className="py-3 text-white font-bold">{normalizeCakeType(item.cakeType)}</td>
                     <td className="py-3 text-neutral-400">{item.timestamp}</td>
                     <td className="py-3 text-neutral-300">
                       R_gas: <span className="text-white font-bold">{item.gasKohm.toFixed(2)} kΩ</span> •{' '}
@@ -128,7 +128,7 @@ export function RecentTestsLog({ tests, onClear }: RecentTestsLogProps) {
                 className="p-3.5 rounded-xl bg-black border border-neutral-800 space-y-2 text-xs"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-extrabold text-white text-sm">{item.cakeType}</span>
+                  <span className="font-extrabold text-white text-sm">{normalizeCakeType(item.cakeType)}</span>
                   <span
                     className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase ${
                       item.verdict === 'Fresh'
