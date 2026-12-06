@@ -815,7 +815,7 @@ export default function MainDashboardPage() {
               className={`flex-1 py-4 px-6 rounded-xl font-extrabold text-base transition flex items-center justify-center gap-2.5 shadow-lg ${
                 isConnected && !isTriggering
                   ? 'bg-white text-black hover:bg-neutral-200 cursor-pointer active:scale-98'
-                  : 'bg-neutral-900 border border-neutral-800 text-neutral-500 cursor-not-allowed opacity-60'
+                  : 'bg-[#0A5FA0] border-2 border-[#F5E500]/65 text-[#F5E500] cursor-not-allowed'
               }`}
             >
               {isTriggering ? (
@@ -830,7 +830,7 @@ export default function MainDashboardPage() {
                 </>
               ) : (
                 <>
-                  <Lock className="w-4 h-4 text-neutral-500" />
+                  <Lock className="w-4 h-4 text-[#F5E500]" />
                   <span>Connect ESP32 (Bluetooth) Above to Unlock Test</span>
                 </>
               )}

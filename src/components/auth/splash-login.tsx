@@ -99,9 +99,9 @@ export function SplashLogin({ onSuccess }: SplashLoginProps) {
           <div className="w-64 h-64 sm:w-72 sm:h-72 relative flex items-center justify-center">
             <GlassReveal21st
               look="dark"
-              background="#000000"
-              plateColor="#ffffff"
-              logoColor="#000000"
+              background="#07518A"
+              plateColor="#F5E500"
+              logoColor="#07518A"
               iconPlate={true}
               keepPlate={true}
               tileSize={256}

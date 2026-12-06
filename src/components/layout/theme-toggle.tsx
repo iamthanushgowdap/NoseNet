@@ -57,21 +57,21 @@ export function ThemeToggle({ className = '', showLabel = true }: { className?: 
       onClick={toggle}
       className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-mono transition cursor-pointer select-none active:scale-95 shrink-0 ${
         theme === 'dark'
-          ? 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-700'
-          : 'bg-neutral-100 border-neutral-300 text-neutral-700 hover:text-black hover:border-neutral-400 shadow-xs'
+          ? 'bg-[#08497E] border-[rgba(255,240,213,0.28)] text-[#FFF0D5] hover:border-[#F5E500]'
+          : 'bg-[#0A5FA0] border-[rgba(255,240,213,0.28)] text-[#FFF0D5] hover:border-[#F5E500]'
       } ${className}`}
-      title={`Switch to ${theme === 'dark' ? 'White (Light)' : 'Black (Dark)'} Theme`}
+      title={`Switch to ${theme === 'dark' ? 'Royal Blue' : 'Midnight Blue'} Theme`}
       aria-label="Toggle Theme"
     >
       {theme === 'dark' ? (
         <>
-          <Sun className="w-3.5 h-3.5 text-amber-400" />
-          {showLabel && <span className="hidden sm:inline font-semibold">Light</span>}
+          <Sun className="w-3.5 h-3.5 text-[#F5E500]" />
+          {showLabel && <span className="hidden sm:inline font-semibold">Royal</span>}
         </>
       ) : (
         <>
-          <Moon className="w-3.5 h-3.5 text-neutral-700" />
-          {showLabel && <span className="hidden sm:inline font-semibold">Dark</span>}
+          <Moon className="w-3.5 h-3.5 text-[#F5E500]" />
+          {showLabel && <span className="hidden sm:inline font-semibold">Deep</span>}
         </>
       )}
     </button>

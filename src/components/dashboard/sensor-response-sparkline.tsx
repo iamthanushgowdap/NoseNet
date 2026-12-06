@@ -106,8 +106,8 @@ export function SensorResponseSparkline({
         >
           <defs>
             <linearGradient id="gasGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#10b981" stopOpacity="0.35" />
-              <stop offset="100%" stopColor="#10b981" stopOpacity="0.0" />
+              <stop offset="0%" stopColor="#F5E500" stopOpacity="0.35" />
+              <stop offset="100%" stopColor="#F5E500" stopOpacity="0.0" />
             </linearGradient>
           </defs>
 
@@ -147,7 +147,7 @@ export function SensorResponseSparkline({
           <path
             d={pathD}
             fill="none"
-            stroke="#10b981"
+            stroke="#F5E500"
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -160,8 +160,8 @@ export function SensorResponseSparkline({
               cx={pt.x}
               cy={pt.y}
               r="2.5"
-              fill="#000000"
-              stroke="#10b981"
+              fill="#04335B"
+              stroke="#F5E500"
               strokeWidth="1.5"
             />
           ))}
@@ -171,10 +171,10 @@ export function SensorResponseSparkline({
             cx={lastCoord.x}
             cy={lastCoord.y}
             r="4.5"
-            fill="#34d399"
+            fill="#F5E500"
             className="animate-ping opacity-75"
           />
-          <circle cx={lastCoord.x} cy={lastCoord.y} r="3.5" fill="#ffffff" />
+          <circle cx={lastCoord.x} cy={lastCoord.y} r="3.5" fill="#FFF0D5" />
         </svg>
       </div>
 

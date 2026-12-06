@@ -26,9 +26,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
           document.documentElement.classList.remove('dark');
         }
       } else {
-        // Default to dark navy/slate scientific theme
-        setThemeState('dark');
-        document.documentElement.classList.add('dark');
+        // Default to Royal Deep Blue (#07518A) theme
+        setThemeState('light');
+        document.documentElement.classList.remove('dark');
+        document.documentElement.classList.add('light');
       }
     } catch {
       // Fallback

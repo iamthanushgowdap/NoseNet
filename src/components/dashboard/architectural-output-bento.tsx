@@ -229,7 +229,7 @@ export function ArchitecturalOutputBento({
   const testId = liveTest?.testId || 'STANDBY';
 
   return (
-    <div className={`ib-root ${className}`} data-theme="dark">
+    <div className={`ib-root ${className}`}>
       <style>{IB_BENTO_CSS}</style>
 
       <div className="ib-shell space-y-4">
@@ -877,8 +877,8 @@ function VOCScrubberCard({ uid, gasHistory, isTesting, currentGasKohm }: VOCScru
           >
             <defs>
               <linearGradient id={fillId} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#06b6d4" stopOpacity=".25" />
-                <stop offset="1" stopColor="#06b6d4" stopOpacity="0" />
+                <stop offset="0" stopColor="#F5E500" stopOpacity=".28" />
+                <stop offset="1" stopColor="#F5E500" stopOpacity="0" />
               </linearGradient>
             </defs>
 
@@ -902,7 +902,7 @@ function VOCScrubberCard({ uid, gasHistory, isTesting, currentGasKohm }: VOCScru
             <path
               d={line}
               fill="none"
-              stroke={hasLivePoints ? '#06b6d4' : '#3f3f46'}
+              stroke={hasLivePoints ? '#F5E500' : 'rgba(255, 240, 213, 0.35)'}
               strokeWidth="2"
               strokeDasharray={hasLivePoints ? undefined : '4 4'}
               className="ib-line-draw"
@@ -915,8 +915,8 @@ function VOCScrubberCard({ uid, gasHistory, isTesting, currentGasKohm }: VOCScru
                 x2={activePt[0]}
                 y1={pad - 4}
                 y2={H - pad + 4}
-                stroke="#ffffff"
-                strokeOpacity=".5"
+                stroke="#FFF0D5"
+                strokeOpacity=".65"
                 strokeWidth="1.2"
                 strokeDasharray="2 2"
               />
@@ -928,8 +928,8 @@ function VOCScrubberCard({ uid, gasHistory, isTesting, currentGasKohm }: VOCScru
                 cx={activePt[0]}
                 cy={activePt[1]}
                 r="4"
-                fill="#09090b"
-                stroke="#06b6d4"
+                fill="#04335B"
+                stroke="#F5E500"
                 strokeWidth="2"
               />
             )}
@@ -947,8 +947,8 @@ function VOCScrubberCard({ uid, gasHistory, isTesting, currentGasKohm }: VOCScru
                   width="116"
                   height="19"
                   rx="4"
-                  fill="#09090b"
-                  stroke="#27272a"
+                  fill="#04335B"
+                  stroke="#F5E500"
                   strokeWidth="1"
                 />
                 <text
@@ -956,7 +956,7 @@ function VOCScrubberCard({ uid, gasHistory, isTesting, currentGasKohm }: VOCScru
                   y="2"
                   textAnchor="middle"
                   fontSize="8.5"
-                  fill="#f4f4f5"
+                  fill="#FFF0D5"
                   fontFamily="var(--ib-mono)"
                   fontWeight="bold"
                 >
@@ -971,7 +971,7 @@ function VOCScrubberCard({ uid, gasHistory, isTesting, currentGasKohm }: VOCScru
                 y={H / 2 - 12}
                 textAnchor="middle"
                 fontSize="10"
-                fill="#71717a"
+                fill="rgba(255, 240, 213, 0.72)"
                 fontFamily="var(--ib-mono)"
               >
                 Waiting for live ESP32 BME688 readings...
@@ -1106,7 +1106,7 @@ function HardwareFlowCard({
                 y1="12"
                 x2="350"
                 y2="12"
-                stroke="#06b6d4"
+                stroke="#F5E500"
                 strokeWidth="1.5"
                 strokeDasharray="4 4"
                 className="ib-dash"
@@ -1159,21 +1159,21 @@ function HardwareFlowCard({
 
 const IB_BENTO_CSS = `
 .ib-root {
-  --ib-page: #000000;
-  --ib-hatch: rgba(255, 255, 255, 0.035);
-  --ib-paper: #09090b;
-  --ib-card: #111114;
-  --ib-raise: #18181c;
-  --ib-ink: #f4f4f5;
-  --ib-soft: #d4d4d8;
-  --ib-muted: #82828e;
-  --ib-faint: #52525b;
-  --ib-line: #222227;
-  --ib-line-strong: #33333d;
-  --ib-bracket: #52525b;
-  --ib-inv: #f4f4f5;
-  --ib-inv-ink: #09090b;
-  --ib-shadow: 0 1px 3px rgba(0,0,0,.6), 0 12px 32px -12px rgba(0,0,0,.8);
+  --ib-page: #07518A;
+  --ib-hatch: rgba(255, 240, 213, 0.055);
+  --ib-paper: #04335B;
+  --ib-card: #054172;
+  --ib-raise: #085A99;
+  --ib-ink: #FFF0D5;
+  --ib-soft: #FBE6C2;
+  --ib-muted: rgba(255, 240, 213, 0.72);
+  --ib-faint: rgba(255, 240, 213, 0.52);
+  --ib-line: rgba(255, 240, 213, 0.20);
+  --ib-line-strong: rgba(245, 229, 0, 0.65);
+  --ib-bracket: rgba(245, 229, 0, 0.72);
+  --ib-inv: #F5E500;
+  --ib-inv-ink: #042D52;
+  --ib-shadow: 0 2px 6px rgba(4, 29, 53, 0.45), 0 14px 34px -10px rgba(3, 25, 48, 0.7);
   --ib-sans: var(--font-sans), "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --ib-mono: var(--font-mono), "Geist Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 
@@ -1188,6 +1188,13 @@ const IB_BENTO_CSS = `
   border: 1px solid var(--ib-line);
   padding: 1.5rem clamp(0.75rem, 2vw, 1.5rem);
   transition: background-color .4s ease, color .4s ease;
+}
+
+html.dark .ib-root {
+  --ib-page: #042E52;
+  --ib-paper: #03233F;
+  --ib-card: #053A66;
+  --ib-raise: #074C84;
 }
 
 .ib-root :where(*) {
@@ -1255,7 +1262,7 @@ const IB_BENTO_CSS = `
 .ib-c-br { bottom: -6px; right: -6px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
 
 .ib-frame-hover:hover > .ib-c {
-  border-color: #ffffff;
+  border-color: #FFF0D5;
 }
 .ib-frame-hover:hover > .ib-c-tl { transform: translate(-3px, -3px); }
 .ib-frame-hover:hover > .ib-c-tr { transform: translate(3px, -3px); }
@@ -1286,8 +1293,8 @@ const IB_BENTO_CSS = `
 }
 
 .ib-pkt {
-  fill: #38bdf8;
-  filter: drop-shadow(0 0 4px #0ea5e9);
+  fill: #F5E500;
+  filter: drop-shadow(0 0 5px rgba(245, 229, 0, 0.85));
 }
 
 .ib-chart {
