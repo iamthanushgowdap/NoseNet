@@ -258,7 +258,6 @@ npm run build   # Production build verification
 | **Project Co-Author** | **Tanushree K S** (`1AP23IS055`) | Dept. of ISE, A.P.S. College of Engineering, Bengaluru |
 | **Project Guide** | **Prof. Lohit J K** | Assistant Professor, Dept. of ISE, APSCE |
 | **Coordinator & HOD** | **Dr. Mithun B N** | Professor & Head, Dept. of ISE, APSCE |
-| **Principal** | **Dr. D. G. Anand** | Principal, A.P.S. College of Engineering, Bengaluru |
 
 *Visvesvaraya Technological University (VTU), Belagavi · Academic Year 2026–2027*
 
