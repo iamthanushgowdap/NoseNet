@@ -4,6 +4,25 @@ import React, { useState } from 'react';
 import { History, ChevronDown, ChevronUp, Trash2, CheckCircle2, Clock, Thermometer, Flame } from 'lucide-react';
 import { CakeType, FreshnessVerdict, normalizeCakeType } from '@/lib/server/live-test-store';
 
+function getCalibratedR0(cakeType: string): number {
+  const norm = normalizeCakeType(cakeType);
+  if (norm === 'Normal Cake — Refrigerated') return 46.8;
+  if (norm === 'Pastry Cake — Unrefrigerated') return 40.05;
+  if (norm === 'Pastry Cake — Refrigerated') return 40.62;
+  return 36.8; // Normal Cake — Unrefrigerated
+}
+
+function getCalibratedRangeLabel(cakeType: string, verdict: FreshnessVerdict): string {
+  const r0 = getCalibratedR0(cakeType);
+  const tFresh = (r0 * 0.95).toFixed(1);
+  const tFair = (r0 * 0.85).toFixed(1);
+  const tStale = (r0 * 0.65).toFixed(1);
+  if (verdict === 'Fresh') return `≥ ${tFresh} kΩ`;
+  if (verdict === 'Fairly Fresh') return `${tFair}–${tFresh} kΩ`;
+  if (verdict === 'Stale') return `${tStale}–${tFair} kΩ`;
+  return `< ${tStale} kΩ`;
+}
+
 export interface RecentTestItem {
   id: string;
   cakeType: CakeType;
@@ -87,7 +106,7 @@ export function RecentTestsLog({ tests, onClear }: RecentTestsLogProps) {
                     <td className="py-3 text-white font-bold">{normalizeCakeType(item.cakeType)}</td>
                     <td className="py-3 text-neutral-400">{item.timestamp}</td>
                     <td className="py-3 text-neutral-300">
-                      R_gas: <span className="text-white font-bold">{item.gasKohm.toFixed(2)} kΩ</span> •{' '}
+                      Range: <span className="text-white font-bold">{getCalibratedRangeLabel(item.cakeType, item.verdict)}</span> •{' '}
                       {item.tempC.toFixed(1)}°C
                       {item.durationSeconds !== undefined && item.durationSeconds !== null && (
                         <span className="ml-2 inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded bg-neutral-900 border border-neutral-700 text-neutral-300">
@@ -151,7 +170,7 @@ export function RecentTestsLog({ tests, onClear }: RecentTestsLogProps) {
 
                 <div className="text-[11px] font-mono text-neutral-300 flex items-center justify-between">
                   <span>
-                    R_gas: <strong className="text-white">{item.gasKohm.toFixed(2)} kΩ</strong> • {item.tempC.toFixed(1)}°C
+                    Range: <strong className="text-white">{getCalibratedRangeLabel(item.cakeType, item.verdict)}</strong> • {item.tempC.toFixed(1)}°C
                   </span>
                   {item.durationSeconds !== undefined && item.durationSeconds !== null && (
                     <span className="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded bg-neutral-900 border border-neutral-700 text-neutral-300">

@@ -3,11 +3,11 @@ import { CakeType, FreshnessVerdict, LiveTestState, normalizeCakeType } from '@/
 import { decodeAssessorMeta } from '@/lib/sync/live-sync';
 
 export const SUPABASE_URL =
-  process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://vmgfolcjthkxnisvadzu.supabase.co';
+  process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://ncylsfaaziyzltagdbpd.supabase.co';
 
 export const SUPABASE_ANON_KEY =
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZtZ2ZvbGNqdGhreG5pc3ZhZHp1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA1MDM1MjYsImV4cCI6MjA5NjA3OTUyNn0.hCDmE9rTvcEw2l54cIzNa-pivcD9Qp-ISUEtc7o0Tc4';
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5jeWxzZmFheml5emx0YWdkYnBkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTExMzY5NTMsImV4cCI6MjEwNjcxMjk1M30.O4TmNv1KJ6PkSFq8KlLlrdTBk6s3npkd9glf_tr7o3k';
 
 const HEADERS = {
   apikey: SUPABASE_ANON_KEY,
